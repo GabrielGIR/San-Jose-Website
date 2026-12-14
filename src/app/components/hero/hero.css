@@ -1,0 +1,281 @@
+:host {
+  display: block;
+}
+
+.top {
+  position: relative;
+  isolation: isolate; /* mantiene el fondo contenido dentro del hero */
+  overflow-x: clip; /* las tarjetas flotantes nunca generan scroll horizontal */
+  padding-top: var(--navbar-height);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  align-content: center; /* en una columna, las filas no se estiran a todo el alto */
+  gap: 4rem;
+  max-width: var(--content-width);
+  min-height: calc(100vh - var(--navbar-height));
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* ===== texto ===== */
+.hero__text h1 {
+  font-size: clamp(2.75rem, 5vw, 6rem); /* ← TAMAÑO del título: mínimo, fluido, máximo */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.t-main {
+  display: block;
+  color: var(--sj-ink); /* ← COLOR de "Servicios Industriales" (el mismo de los títulos de sección) */
+}
+
+.t-san {
+  color: #288be7; /* ← COLOR de "San" */
+  margin-right: 0.22em;
+}
+
+.t-jose {
+  color: var(--sj-brand-deep); /* ← COLOR de "José" */
+}
+
+.hero__text p {
+  margin-top: 1.5rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem); /* ← TAMAÑO del subtítulo */
+  color: var(--sj-text-strong); /* ← COLOR del subtítulo */
+}
+
+/* ===== llamados a la acción ===== */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #288be7, #123180); /* ← mismos azules de "San José" */
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(18, 49, 128, 0.25);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  box-shadow: 0 0 32px rgba(40, 139, 231, 0.55);
+}
+
+.btn--ghost {
+  border: 1px solid var(--sj-line-strong);
+  background: var(--sj-ghost-bg);
+  color: var(--sj-ink);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  border-color: #288be7;
+  background: var(--sj-ghost-bg-hover);
+}
+
+/* ===== visual ===== */
+.visual {
+  position: relative;
+  width: 100%;
+  max-width: 640px; /* ← TAMAÑO del recuadro de video */
+  justify-self: center;
+}
+
+.frame {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0a1322;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(40, 139, 231, 0.28); /* ← GLOW de la ventana */
+}
+
+.frame__bar {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.frame__bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.frame__screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.frame__screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* controles: pausa + selección de video */
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.play-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(10, 19, 34, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* el botón mide 24px (área táctil); el punto visible se dibuja con ::before */
+.dot {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.25s, background 0.25s;
+}
+
+.dot--active {
+  min-width: 34px;
+}
+
+.dot--active::before {
+  width: 26px;
+  background: #ffffff;
+}
+
+/* ===== tarjetas de vidrio: posición (el estilo base está en styles.css) ===== */
+.card--years {
+  bottom: -28px;
+  left: -34px;
+  animation-delay: -4s;
+}
+
+/* dos tarjetas en diagonal: arriba a la derecha y abajo a la izquierda */
+.card--live {
+  top: 14%;
+  right: -34px;
+  animation-delay: -3.5s;
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+/* hasta que sobre margen lateral, las tarjetas de la derecha no salen del borde */
+@media (max-width: 1360px) {
+  .card--live {
+    right: -12px;
+  }
+}
+
+/* laptops y pantallas medianas */
+@media (max-width: 1100px) {
+  .hero {
+    gap: 2.5rem;
+  }
+
+  .visual {
+    max-width: 520px;
+  }
+
+  .glass-card {
+    font-size: 0.85rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .card--live {
+    right: -8px;
+  }
+
+  .card--years {
+    left: -8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .btn {
+    padding: 0 1.1rem;
+    font-size: 0.9rem;
+  }
+}

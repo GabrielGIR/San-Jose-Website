@@ -1,0 +1,175 @@
+:host {
+  display: block;
+}
+
+.about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--section-space) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 55% at 92% 8%, rgba(40, 139, 231, 0.16), transparent 70%), /* ← GLOW arriba derecha */
+    linear-gradient(180deg, var(--sj-bg) 0%, var(--sj-bg-soft) 100%); /* ← COLOR BASE: blanco que baja a celeste muy suave */
+}
+
+/* trama de puntos que se desvanece desde la esquina inferior izquierda */
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--sj-dots) 1.2px, transparent 1.6px); /* ← COLOR/OPACIDAD de los puntos: --sj-dots */
+  background-size: 22px 22px; /* ← SEPARACIÓN entre puntos */
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 0% 100%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 0% 100%, #000 10%, transparent 75%);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6rem);
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.about__p {
+  margin: 1.5rem 0 0;
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem); /* ← TAMAÑO del párrafo */
+  line-height: 1.7;
+  color: var(--sj-text); /* ← COLOR del párrafo */
+}
+
+.about__p--strong {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--sj-ink);
+}
+
+/* ============ IMAGEN ============ */
+.about__media {
+  position: relative;
+}
+
+.about__img {
+  overflow: hidden;
+  aspect-ratio: 4 / 5; /* ← PROPORCIÓN de la imagen */
+  border: 1px solid var(--sj-line);
+  border-radius: 24px;
+  box-shadow:
+    0 30px 70px rgba(18, 48, 128, 0.18),
+    0 0 60px rgba(40, 139, 231, 0.14);
+}
+
+.about__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%; /* ← ENCUADRE: centra el tablero en armado */
+}
+
+/* placa azul desplazada detrás de la foto */
+.about__media::before {
+  content: '';
+  position: absolute;
+  inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+  z-index: -1;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(40, 139, 231, 0.18), rgba(18, 49, 128, 0.08));
+}
+
+.about__card--quality {
+  top: 12%;
+  left: -2.5rem;
+}
+
+.about__card--years {
+  right: -2rem;
+  bottom: 10%;
+  animation-delay: -3.5s;
+}
+
+.about__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--sj-line-soft);
+  border-radius: 14px;
+  background: var(--sj-surface-raised);
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: var(--sj-ink);
+}
+
+.about__list li:hover {
+  border-color: rgba(40, 139, 231, 0.5);
+  box-shadow: 0 8px 24px rgba(40, 139, 231, 0.15);
+}
+
+.about__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(40, 139, 231, 0.12);
+  color: #288be7; /* ← COLOR del check */
+}
+
+@media (max-width: 900px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .about__media {
+    max-width: 560px;
+    width: calc(100% - 1.5rem); /* deja lugar a la placa desplazada */
+    justify-self: center;
+  }
+
+  .about__img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about__card--quality {
+    left: -0.75rem;
+  }
+
+  .about__card--years {
+    right: -0.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__list {
+    grid-template-columns: 1fr;
+  }
+
+  .about__card {
+    font-size: 0.8rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .about__card .glass-card__big {
+    font-size: 2rem;
+  }
+
+  /* en móvil la foto es chica: queda una sola tarjeta */
+  .about__card--quality {
+    display: none;
+  }
+}

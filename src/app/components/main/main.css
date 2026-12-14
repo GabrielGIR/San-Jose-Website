@@ -1,0 +1,11 @@
+/* Main solo compone la página. Los estilos de cada sección viven en su componente
+   y los compartidos en src/styles.css (los estilos de un componente no salen de él). */
+main {
+  display: block;
+  min-height: 100vh;
+}
+
+/* destino del "saltar al contenido": recibe foco pero no muestra el contorno */
+main:focus {
+  outline: none;
+}

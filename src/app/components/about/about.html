@@ -1,0 +1,51 @@
+@let t = i18n.t().about;
+<section id="quienes-somos" class="about" aria-labelledby="about-title">
+  <div class="about__inner">
+    <div class="about__text">
+      <h2 id="about-title" class="section-title about__title" [class]="hlmH2" appReveal>
+        {{ t.title }} <span class="text-accent">San José</span>
+      </h2>
+      <p class="about__p" appReveal>{{ t.intro }}</p>
+      <p class="about__p about__p--strong" appReveal>{{ t.commitment }}</p>
+
+      <ul class="about__list">
+        @for (s of t.specialties; track $index; let i = $index) {
+          <li appReveal [style.--delay]="i * 60 + 'ms'">
+            <span class="about__check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+            {{ s }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="about__media" appReveal>
+      <div class="about__img">
+        <img src="cm_imagenes/WhatsApp%20Image%202026-12-11%20at%206.34.36%20PM.jpeg" [alt]="t.imageAlt" loading="lazy" />
+      </div>
+
+      <!-- tarjetas de vidrio (mismo estilo que el hero) -->
+      <div class="glass-card about__card about__card--quality">
+        <svg class="glass-card__icon" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z" />
+          <path d="M8.5 12.2l2.4 2.4 4.6-4.8" />
+        </svg>
+        <div>
+          <strong>{{ t.quality }}</strong><br />
+          <span class="glass-card__muted">{{ t.qualityDetail }}</span>
+        </div>
+      </div>
+
+      <div class="glass-card about__card about__card--years">
+        <span class="glass-card__big">10+</span>
+        <span class="glass-card__muted">{{ t.years[0] }}<br />{{ t.years[1] }}</span>
+      </div>
+    </div>
+  </div>
+</section>

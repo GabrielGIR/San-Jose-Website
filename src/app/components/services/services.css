@@ -1,0 +1,254 @@
+:host {
+  display: block;
+}
+
+.services-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sj-bg); /* ← COLOR BASE del fondo */
+  background-image:
+    /* 1. resplandor azul abajo a la derecha (bórralo junto con su "auto" si no lo quieres) */
+    radial-gradient(800px 540px at 96% 92%, var(--sj-glow-deep), transparent 70%),
+    /* 2. velo blanco que desvanece la cuadrícula hacia los bordes */
+    radial-gradient(ellipse 80% 70% at 50% 45%, transparent 30%, var(--sj-veil) 100%),
+    /* 3. cuadrícula */
+    linear-gradient(var(--sj-grid-line) 1px, transparent 1px), /* ← COLOR/OPACIDAD de las líneas: --sj-grid-line */
+    linear-gradient(90deg, var(--sj-grid-line) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    56px 56px, /* ← TAMAÑO de los cuadros */
+    56px 56px;
+}
+
+/* ============ DECORACIÓN LATERAL (anillos) ============ */
+.deco {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  pointer-events: none;
+}
+
+/* el centro de los anillos queda sobre el borde de la pantalla: se ve la mitad */
+.deco--left {
+  left: 0;
+  top: 22%;
+  width: min(34vw, 560px); /* ← TAMAÑO de los anillos izquierdos */
+  transform: translateX(-50%);
+}
+
+.deco--right-top {
+  right: 0;
+  top: 0;
+  width: min(30vw, 500px); /* ← TAMAÑO de los anillos derechos de arriba */
+  transform: translateX(50%);
+}
+
+.deco--right-bottom {
+  right: 0;
+  bottom: 2%;
+  width: min(30vw, 500px); /* ← TAMAÑO de los anillos derechos de abajo */
+  transform: translateX(50%);
+}
+
+/* anillos de puntos que giran */
+.ring-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring-spin 40s linear infinite; /* ← VELOCIDAD de giro */
+}
+
+.ring-spin--rev {
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============ SECCIÓN Y CARDS ============ */
+.services {
+  position: relative;
+  z-index: 1; /* las cards quedan por encima de la decoración */
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--section-space) 1.25rem;
+}
+
+.services__head {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+
+/* grilla bento: 12 columnas, anchos alternados */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* alternating 7/5 then 5/7 widths, for any number of cards */
+.svc { grid-column: span 5; }
+.svc:nth-child(4n + 1),
+.svc:nth-child(4n) { grid-column: span 7; }
+
+.svc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--sj-surface); /* ← FONDO de las cards */
+  border: 1px solid var(--sj-line);
+  box-shadow: var(--sj-shadow);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.svc:hover {
+  transform: translateY(-6px);
+  border-color: rgba(40, 139, 231, 0.5);
+  box-shadow:
+    var(--sj-shadow-hover),
+    0 0 40px rgba(40, 139, 231, 0.18); /* ← GLOW al pasar el cursor */
+}
+
+.svc__img {
+  position: relative;
+  height: clamp(220px, 22vw, 320px); /* ← ALTO de las imágenes */
+  overflow: hidden;
+}
+
+.svc__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.svc:hover .svc__img img {
+  transform: scale(1.05);
+}
+
+/* degradado que funde la imagen con el fondo de la card */
+.svc__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--sj-surface) 100%);
+  pointer-events: none;
+}
+
+.svc__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.5rem 2rem 2rem;
+}
+
+/* the title is the card's button; its ::after covers the card so the whole card opens the detail */
+.svc__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.svc__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.svc__open:focus-visible {
+  outline: none;
+}
+
+.svc:has(.svc__open:focus-visible) {
+  outline: 2px solid var(--sj-focus);
+  outline-offset: 3px;
+}
+
+.svc__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #288be7;
+}
+
+.svc__more svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc:hover .svc__more svg {
+  transform: translateX(4px);
+}
+
+.svc__title {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: clamp(1.4rem, 2vw, 1.9rem); /* ← TAMAÑO del título de cada card */
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--sj-ink); /* ← COLOR del título de cada card */
+}
+
+.svc__p {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.1rem); /* ← TAMAÑO del párrafo */
+  line-height: 1.6;
+  color: var(--sj-text); /* ← COLOR del párrafo */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin {
+    animation: none;
+  }
+
+  .svc,
+  .svc__img img,
+  .svc__more svg {
+    transition: none;
+  }
+
+  .svc:hover,
+  .svc:hover .svc__img img {
+    transform: none;
+  }
+}
+
+/* tablet y móvil */
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .svc__img {
+    height: 220px;
+  }
+
+  /* en pantallas angostas no hay espacio lateral */
+  .deco {
+    display: none;
+  }
+}

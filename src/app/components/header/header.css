@@ -1,0 +1,293 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--navbar-height);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  /* over the hero sky: white text */
+  --nav-fg: #ffffff;
+  --nav-fg-soft: rgba(255, 255, 255, 0.85);
+  --nav-ctrl-border: rgba(255, 255, 255, 0.3);
+  --nav-ctrl-bg: rgba(255, 255, 255, 0.12);
+  --nav-ctrl-bg-hover: rgba(255, 255, 255, 0.22);
+  --nav-active-bg: #ffffff;
+  --nav-active-fg: #0b1b3a;
+  --nav-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  --nav-logo-shadow: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6));
+  --nav-panel-bg: rgba(10, 19, 34, 0.92);
+  --nav-panel-border: rgba(255, 255, 255, 0.14);
+}
+
+/* past the hero: glass bar whose colors follow the theme (light glass + dark text in light mode) */
+.navbar--scrolled {
+  border-bottom-color: var(--sj-nav-border);
+  background: var(--sj-nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--sj-nav-shadow);
+
+  --nav-fg: var(--sj-nav-fg);
+  --nav-fg-soft: var(--sj-nav-fg-soft);
+  --nav-ctrl-border: var(--sj-nav-ctrl-border);
+  --nav-ctrl-bg: var(--sj-nav-ctrl-bg);
+  --nav-ctrl-bg-hover: var(--sj-nav-ctrl-bg-hover);
+  --nav-active-bg: var(--sj-nav-active-bg);
+  --nav-active-fg: var(--sj-nav-active-fg);
+  --nav-text-shadow: none;
+  --nav-logo-shadow: none;
+  --nav-panel-bg: var(--sj-nav-bg);
+  --nav-panel-border: var(--sj-nav-ctrl-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand__logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  filter: var(--nav-logo-shadow);
+}
+
+.links,
+.links__menu {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.links__text {
+  position: relative;
+  color: var(--nav-fg-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow: var(--nav-text-shadow); /* legibility over the light sky */
+  transition: color 0.2s;
+}
+
+.links__text:hover {
+  color: var(--nav-fg);
+}
+
+.links__text:focus-visible,
+.icon-btn:focus-visible,
+.lang__btn:focus-visible {
+  outline-color: var(--nav-fg);
+}
+
+.links__text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px; /* separación de la línea respecto al texto */
+  width: 100%;
+  height: 2px; /* grosor de la línea */
+  background: var(--nav-fg); /* ← COLOR DE LA LÍNEA */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease; /* velocidad de la animación */
+}
+
+.links__text:hover::after,
+.links__text:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.contact-btn {
+  --glow-color: #f8f8f8; /* ← COLOR DEL GLOW en hexadecimal: cámbialo aquí */
+
+  /* tamaño y posición */
+  height: 2rem;          /* ← ALTO del botón */
+  padding: 0 1rem;       /* ← ANCHO interno: el segundo valor es el espacio a los lados del texto */
+  margin-left: 0.5rem;   /* ← SEPARACIÓN extra respecto a "QUIENES SOMOS" */
+  font-size: 0.8rem;     /* mismo tamaño de letra que los links */
+  font-weight: 500;
+  line-height: 1;
+
+  border-radius: 999px;  /* ← ESQUINAS: 0 = cuadrado */
+  box-shadow:
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 0 0 0 transparent;
+  transition: box-shadow 0.35s ease;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  box-shadow:
+    0 0 12px 2px color-mix(in srgb, var(--glow-color) 90%, transparent),
+    0 0 32px 8px color-mix(in srgb, var(--glow-color) 60%, transparent),
+    0 0 64px 16px color-mix(in srgb, var(--glow-color) 35%, transparent);
+}
+
+/* on the glass bar the main action switches to the brand blue so it stands out in both themes */
+.navbar--scrolled .contact-btn {
+  --glow-color: #288be7;
+  background: linear-gradient(135deg, #288be7, #123180);
+  color: #ffffff;
+}
+
+.navbar--scrolled .contact-btn:hover,
+.navbar--scrolled .contact-btn:focus-visible {
+  box-shadow: 0 0 24px rgba(40, 139, 231, 0.45);
+}
+/* ===== botones de ícono (tema, menú) ===== */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--nav-ctrl-border);
+  border-radius: 999px;
+  background: var(--nav-ctrl-bg);
+  color: var(--nav-fg);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--nav-ctrl-bg-hover);
+}
+
+.prefs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* selector de idioma ES / EN */
+.lang {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--nav-ctrl-border);
+  border-radius: 999px;
+  background: var(--nav-ctrl-bg);
+}
+
+.lang__btn {
+  min-width: 32px;
+  height: 26px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nav-fg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.lang__btn--active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-fg);
+}
+
+/* ===== menú móvil ===== */
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+}
+
+/* tablet y móvil: los links y las preferencias pasan al menú desplegable */
+@media (max-width: 900px) {
+  .links {
+    gap: 0.6rem;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+
+  /* los links pasan a un panel desplegable con el estilo de las tarjetas de vidrio */
+  .links__menu {
+    position: absolute;
+    top: 100%;
+    left: 1.25rem;
+    right: 1.25rem;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--nav-panel-border);
+    border-radius: 16px;
+    background: var(--nav-panel-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .links__menu--open {
+    display: flex;
+  }
+
+  .links__menu .links__text {
+    padding: 0.85rem 1rem; /* área táctil cómoda */
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .links__menu .links__text:hover,
+  .links__menu .links__text:focus-visible {
+    background: var(--nav-ctrl-bg);
+  }
+
+  .links__menu .links__text::after {
+    display: none;
+  }
+
+  /* preferencias al pie del panel */
+  .prefs {
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    padding: 0.75rem 0.5rem 0.25rem;
+    border-top: 1px solid var(--nav-ctrl-border);
+  }
+
+  .contact-btn {
+    margin-left: 0;
+  }
+}
+
+/* pantallas muy angostas: el logo no choca con CONTACTO */
+@media (max-width: 380px) {
+  .navbar__inner {
+    gap: 0.5rem;
+  }
+
+  .brand__logo {
+    height: 26px;
+  }
+
+  .contact-btn {
+    padding: 0 0.75rem;
+  }
+}

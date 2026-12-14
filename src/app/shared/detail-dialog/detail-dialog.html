@@ -1,0 +1,88 @@
+@let t = i18n.t().detail;
+<dialog
+  #dialog
+  class="dialog"
+  [class.is-closing]="closing()"
+  aria-labelledby="detail-title"
+  (cancel)="onCancel($event)"
+  (close)="onClosed()"
+  (click)="onBackdropClick($event)"
+>
+  @if (detail(); as d) {
+    <div class="sheet">
+      <button type="button" class="close" [attr.aria-label]="t.close" (click)="requestClose()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      @if (d.image) {
+        <div class="cover">
+          <img [src]="d.image.src" [alt]="d.image.alt" />
+        </div>
+      }
+
+      <div class="body" [class.body--no-cover]="!d.image">
+        @if (d.eyebrow) {
+          <span class="section-tag">{{ d.eyebrow }}</span>
+        }
+        <h2 id="detail-title" class="title">{{ d.title }}</h2>
+
+        @if (d.meta?.length) {
+          <dl class="meta">
+            @for (m of d.meta; track m.label) {
+              <div class="meta__item">
+                <dt>{{ m.label }}</dt>
+                <dd>{{ m.value }}</dd>
+              </div>
+            }
+          </dl>
+        }
+
+        @for (p of d.paragraphs ?? []; track $index) {
+          <p class="p">{{ p }}</p>
+        }
+
+        @if (d.items?.length) {
+          <div class="items">
+            @for (it of d.items; track it.title) {
+              <div class="item">
+                <h3 class="item__title">{{ it.title }}</h3>
+                <p class="item__text">{{ it.text }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        @for (l of d.lists ?? []; track l.title) {
+          <h3 class="subtitle">{{ l.title }}</h3>
+          <ul class="chips">
+            @for (x of l.items; track x) {
+              <li>{{ x }}</li>
+            }
+          </ul>
+        }
+
+        @if (d.gallery?.length) {
+          <h3 class="subtitle">{{ t.gallery }}</h3>
+          <div class="gallery">
+            @for (g of d.gallery; track g.src) {
+              <img [src]="g.src" [alt]="g.alt" loading="lazy" />
+            }
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        <a class="wa-btn" [href]="whatsappHref()" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path [attr.d]="icon" />
+          </svg>
+          {{ t.whatsapp }}
+        </a>
+        <button type="button" class="ghost-btn" (click)="requestClose()">{{ t.close }}</button>
+      </div>
+    </div>
+  }
+</dialog>

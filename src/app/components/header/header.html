@@ -1,0 +1,77 @@
+@let t = i18n.t().header;
+<header class="navbar" [class.navbar--scrolled]="scrolled()">
+  <div class="navbar__inner">
+    <a class="brand" href="/" [attr.aria-label]="t.home">
+      <img class="brand__logo" [src]="theme.logo()" alt="" />
+    </a>
+
+    <nav class="links" [attr.aria-label]="t.nav">
+      <!-- en móvil este grupo se convierte en el menú desplegable -->
+      <div id="nav-menu" class="links__menu" [class.links__menu--open]="open()">
+        @for (label of t.links; track $index) {
+          <a class="links__text" [href]="hrefs[$index]" (click)="close()">{{ label }}</a>
+        }
+
+        <!-- preferencias: idioma y tema (en móvil quedan al pie del menú) -->
+        <div class="prefs">
+          <div class="lang" role="group" [attr.aria-label]="t.language">
+            @for (l of i18n.langs; track l) {
+              <button
+                type="button"
+                class="lang__btn"
+                [class.lang__btn--active]="i18n.lang() === l"
+                [attr.aria-pressed]="i18n.lang() === l"
+                [attr.lang]="l"
+                (click)="i18n.set(l)"
+              >
+                {{ l.toUpperCase() }}
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn"
+            [attr.aria-label]="t.darkMode"
+            [attr.aria-pressed]="theme.theme() === 'dark'"
+            (click)="theme.toggle()"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              @if (theme.theme() === 'dark') {
+                <!-- sol: pasar a claro -->
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              } @else {
+                <!-- luna: pasar a oscuro -->
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              }
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <a hlmBtn class="contact-btn" variant="secondary" size="sm" href="#contacto" (click)="close()">
+        {{ t.contact }}
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        aria-controls="nav-menu"
+        [attr.aria-expanded]="open()"
+        [attr.aria-label]="open() ? t.closeMenu : t.openMenu"
+        (click)="toggle()"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          @if (open()) {
+            <path d="M6 6l12 12M18 6L6 18" />
+          } @else {
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          }
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

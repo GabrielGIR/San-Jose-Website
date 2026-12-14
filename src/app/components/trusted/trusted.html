@@ -1,0 +1,35 @@
+<section class="trusted" [attr.aria-label]="i18n.t().trusted.label">
+  <div class="trusted__head">
+    <p class="trusted__label">{{ i18n.t().trusted.label }}</p>
+    <button
+      type="button"
+      class="trusted__toggle"
+      [attr.aria-label]="paused() ? i18n.t().trusted.resume : i18n.t().trusted.pause"
+      (click)="paused.set(!paused())"
+    >
+      <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
+        @if (paused()) {
+          <path d="M7 4.5v15l12.5-7.5L7 4.5z" />
+        } @else {
+          <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee__track" [class.marquee__track--paused]="paused()">
+      @for (g of [0, 1]; track g) {
+        <div class="marquee__group" [attr.aria-hidden]="g === 1 ? 'true' : null">
+          @for (l of marqueeLogos; track $index) {
+            <span
+              class="marquee__item"
+              [class]="'m-' + l.style"
+              [class.dup]="$index >= logos.length"
+            >{{ l.name }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

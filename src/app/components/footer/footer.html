@@ -1,0 +1,45 @@
+@let t = i18n.t().footer;
+<footer id="contacto" class="footer">
+  <div class="footer__inner">
+    <div class="cols">
+      <!-- marca -->
+      <div class="col col--brand">
+        <img class="brand__logo" [src]="theme.logo()" [alt]="t.logoAlt" />
+        <p class="brand__text">{{ t.brandText }}</p>
+        <span class="live"><span class="live__dot" aria-hidden="true"></span>{{ t.live }}</span>
+      </div>
+
+      <nav class="col" [attr.aria-label]="t.navLabel">
+        <h3 class="col__title">{{ t.navTitle }}</h3>
+        <ul>
+          @for (label of t.navLinks; track $index) {
+            <li><a [href]="navHrefs[$index]">{{ label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="col">
+        <h3 class="col__title">{{ t.servicesTitle }}</h3>
+        <ul>
+          @for (s of t.services; track $index) {
+            <li><a href="#servicios">{{ s }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3 class="col__title">{{ t.contactTitle }}</h3>
+        <ul>
+          <li><a [href]="whatsappHref()" target="_blank" rel="noopener">{{ t.whatsapp }}</a></li>
+          <li><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></li>
+          <li class="col__plain">{{ contact.address }}<br />{{ contact.city }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <span>{{ t.rights(year) }}</span>
+      <a class="bottom__top" href="#inicio">{{ t.backToTop }}</a>
+    </div>
+  </div>
+</footer>

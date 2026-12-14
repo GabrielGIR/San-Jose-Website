@@ -1,0 +1,355 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+
+/* anchor jumps land below the fixed navbar */
+html {
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  background: var(--sj-bg);
+  color: var(--sj-ink);
+  font-family: var(--font-sans);
+}
+
+:root {
+  --navbar-height: 64px;
+  --content-width: 1280px;
+  --section-space: clamp(4.5rem, 8vw, 6rem); /* ← ESPACIO vertical de cada sección (arriba y abajo) */
+  color-scheme: light;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* =====================================================================
+   TEMA: colores que cambian entre modo claro y oscuro
+   (los valores oscuros están en :root.dark, más abajo)
+   ===================================================================== */
+:root {
+  /* fondos */
+  --sj-bg: #ffffff;               /* ← FONDO base de la página */
+  --sj-bg-soft: #f4f8ff;          /* ← celeste muy suave (about, reseñas) */
+  --sj-bg-end: #eef4fd;           /* ← final de reseñas / inicio del footer */
+  --sj-hero-base: #f6f4f1b7;      /* ← base del hero, debajo del cielo */
+  --sj-surface: #f4f8ff;          /* ← tarjetas de servicios */
+  --sj-surface-raised: #ffffff;   /* ← ítems y tarjetas blancas */
+  --sj-card-glass: rgba(255, 255, 255, 0.82); /* ← tarjetas de reseñas */
+  --sj-veil: rgba(255, 255, 255, 0.92);       /* ← velo que esconde la cuadrícula en los bordes */
+
+  /* textos */
+  --sj-ink: #0b1b3a;              /* ← títulos */
+  --sj-text: #475569;             /* ← párrafos */
+  --sj-text-strong: #334155;      /* ← textos secundarios destacados */
+  --sj-muted: #64748b;            /* ← etiquetas, cargos */
+
+  /* marca */
+  --sj-brand: #288be7;
+  --sj-brand-deep: #123180;       /* ← "José" y final de los degradados */
+  --sj-tag-text: #1d6fc4;
+  --sj-tag-bg: rgba(40, 139, 231, 0.1);
+  --sj-tag-border: rgba(40, 139, 231, 0.35);
+
+  /* líneas, sombras y decoración */
+  --sj-line: rgba(18, 48, 128, 0.12);
+  --sj-line-soft: rgba(18, 48, 128, 0.1);
+  --sj-line-strong: rgba(18, 48, 128, 0.25);
+  --sj-grid-line: rgba(18, 48, 128, 0.14);
+  --sj-dots: rgba(18, 48, 128, 0.22);
+  --sj-glow-deep: rgba(18, 48, 128, 0.22);
+  --sj-halo-deep: rgba(18, 49, 128, 0.12);
+  --sj-shadow: 0 16px 40px rgba(18, 48, 128, 0.08);
+  --sj-shadow-hover: 0 24px 60px rgba(18, 48, 128, 0.16);
+  --sj-star-off: #cbd5e1;
+  --sj-focus: #123180;
+  --sj-ghost-bg: rgba(255, 255, 255, 0.6);
+  --sj-ghost-bg-hover: #ffffff;
+
+  /* navbar once scrolled past the hero: light glass with dark text in light mode */
+  --sj-nav-bg: rgba(255, 255, 255, 0.9);
+  --sj-nav-border: rgba(18, 48, 128, 0.08);
+  --sj-nav-shadow: 0 8px 30px rgba(18, 48, 128, 0.08);
+  --sj-nav-fg: #0b1b3a;
+  --sj-nav-fg-soft: #334155;
+  --sj-nav-ctrl-border: rgba(18, 48, 128, 0.18);
+  --sj-nav-ctrl-bg: rgba(18, 48, 128, 0.04);
+  --sj-nav-ctrl-bg-hover: rgba(18, 48, 128, 0.09);
+  --sj-nav-active-bg: #0b1b3a;
+  --sj-nav-active-fg: #ffffff;
+}
+
+/* modo oscuro (clase .dark en <html>, la misma que usa Spartan para sus componentes) */
+:root.dark {
+  --sj-bg: #070d19;
+  --sj-bg-soft: #0b1424;
+  --sj-bg-end: #0c1628;
+  --sj-hero-base: #070d19;
+  --sj-surface: #0f1b30;
+  --sj-surface-raised: #111f36;
+  --sj-card-glass: rgba(17, 31, 54, 0.82);
+  --sj-veil: rgba(7, 13, 25, 0.92);
+
+  --sj-ink: #eef3fb;
+  --sj-text: #a5b3c8;
+  --sj-text-strong: #c9d4e5;
+  --sj-muted: #8b9ab2;
+
+  --sj-brand-deep: #9cc8ff; /* "José" y los degradados se aclaran para leerse sobre oscuro */
+  --sj-tag-text: #8ec2ff;
+  --sj-tag-bg: rgba(40, 139, 231, 0.14);
+  --sj-tag-border: rgba(92, 176, 255, 0.3);
+
+  --sj-line: rgba(148, 180, 230, 0.14);
+  --sj-line-soft: rgba(148, 180, 230, 0.1);
+  --sj-line-strong: rgba(148, 180, 230, 0.28);
+  --sj-grid-line: rgba(92, 176, 255, 0.07);
+  --sj-dots: rgba(92, 176, 255, 0.16);
+  --sj-glow-deep: rgba(40, 139, 231, 0.16);
+  --sj-halo-deep: rgba(40, 139, 231, 0.1);
+  --sj-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --sj-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --sj-star-off: #334155;
+  --sj-focus: #8ec2ff;
+  --sj-ghost-bg: rgba(255, 255, 255, 0.06);
+  --sj-ghost-bg-hover: rgba(255, 255, 255, 0.12);
+
+  --sj-nav-bg: rgba(10, 19, 34, 0.88);
+  --sj-nav-border: rgba(255, 255, 255, 0.06);
+  --sj-nav-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  --sj-nav-fg: #ffffff;
+  --sj-nav-fg-soft: rgba(255, 255, 255, 0.85);
+  --sj-nav-ctrl-border: rgba(255, 255, 255, 0.3);
+  --sj-nav-ctrl-bg: rgba(255, 255, 255, 0.12);
+  --sj-nav-ctrl-bg-hover: rgba(255, 255, 255, 0.22);
+  --sj-nav-active-bg: #ffffff;
+  --sj-nav-active-fg: #0b1b3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* =====================================================================
+   COMPONENTES COMPARTIDOS
+   Estilos que usan varias secciones. Viven acá porque los estilos de cada
+   componente de Angular están encapsulados y no alcanzan a otros componentes.
+   ===================================================================== */
+
+/* ---------- etiqueta de sección (about, reseñas) ---------- */
+.section-tag {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--sj-tag-border);
+  border-radius: 999px;
+  background: var(--sj-tag-bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sj-tag-text); /* ← COLOR de la etiqueta */
+}
+
+/* ---------- título de sección (h2 de servicios, about, reseñas) ---------- */
+.section-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(2rem, 3.6vw, 3.25rem); /* ← TAMAÑO de los títulos de sección */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--sj-ink); /* ← COLOR de los títulos de sección */
+}
+
+/* ---------- texto con el degradado de "San José" ---------- */
+.text-accent {
+  background: linear-gradient(90deg, var(--sj-brand), var(--sj-brand-deep)); /* ← COLORES (los mismos del hero) */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- tarjetas de vidrio oscuras (hero, about) ---------- */
+.glass-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(10, 19, 34, 0.72); /* ← FONDO de las tarjetas */
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 0.98rem; /* ← TAMAÑO del texto de las tarjetas */
+  line-height: 1.3;
+  animation: float 7s ease-in-out infinite;
+}
+
+.glass-card__muted {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.glass-card__big {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #5cb0ff;
+}
+
+.glass-card__icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: #22c55e;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---------- aparición al hacer scroll (directiva appReveal) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease var(--delay, 0ms),
+    transform 0.6s ease var(--delay, 0ms),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   ACCESIBILIDAD
+   ===================================================================== */
+
+/* foco visible al navegar con teclado (en fondos oscuros se usa blanco) */
+:focus-visible {
+  outline: 2px solid var(--sj-focus); /* ← COLOR del foco */
+  outline-offset: 3px;
+}
+
+/* "saltar al contenido": solo aparece al llegar con Tab */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #0b1b3a;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* page doesn't scroll behind an open dialog */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

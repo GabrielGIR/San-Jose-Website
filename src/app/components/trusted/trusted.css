@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+
+.trusted {
+  padding: 2.75rem 0;
+  background: var(--sj-bg);
+  border-bottom: 1px solid var(--sj-line-soft);
+}
+
+.trusted__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.trusted__label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sj-muted); /* ← COLOR de la etiqueta */
+}
+
+.marquee {
+  overflow: hidden;
+  /* bordes que se desvanecen */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite; /* ← VELOCIDAD: más segundos = más lento */
+}
+
+.marquee:hover .marquee__track,
+.marquee__track--paused {
+  animation-play-state: paused;
+}
+
+.trusted__toggle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--sj-line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sj-muted);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.trusted__toggle:hover {
+  border-color: #288be7;
+  color: #288be7;
+}
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.marquee__item {
+  margin-right: 5rem; /* ← SEPARACIÓN entre nombres */
+  font-size: 2rem; /* ← TAMAÑO de los nombres */
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--sj-text-strong); /* ← COLOR de los nombres */
+  opacity: 0.7;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.marquee__item:hover {
+  color: #288be7; /* ← COLOR al pasar el cursor */
+  opacity: 1;
+}
+
+/* un estilo tipográfico distinto por empresa */
+.m-ymad {
+  font-family: 'Arial Black', 'Segoe UI', Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.m-mansfield {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.3rem;
+}
+
+.m-imanta {
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .marquee__item {
+    margin-right: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .m-mansfield {
+    font-size: 1.75rem;
+  }
+}
+
+/* sin animación: se muestran los 3 nombres centrados, sin repeticiones */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  .marquee__group[aria-hidden='true'],
+  .marquee__item.dup,
+  .trusted__toggle {
+    display: none;
+  }
+}

@@ -1,0 +1,198 @@
+:host {
+  display: block;
+}
+
+/* espejo del cielo del navbar (background.css → .sky): el azul nace abajo y se
+   desvanece hacia arriba hasta el tono en que termina la sección de reseñas */
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.85); /* ← mismo blanco que los links del navbar */
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 100%, rgba(59, 102, 158, 0.38), rgba(59, 102, 158, 0) 70%),
+    /* el último tono es el mismo azul con opacidad 0 ("transparent" agrisa el degradado) */
+    linear-gradient(
+      0deg,
+      rgba(29, 111, 196, 0.97) 0%,  /* ← AZUL FUERTE abajo (#1d6fc4: el texto blanco de abajo llega a 4.5:1) */
+      rgba(18, 62, 103, 0.88) 52%,
+      rgba(27, 93, 155, 0.6) 70%,
+      rgba(27, 93, 155, 0.25) 84%,
+      rgba(41, 140, 232, 0.07) 94%,
+      rgba(41, 140, 232, 0) 100%
+    ),
+    var(--sj-bg-end); /* ← mismo color con el que termina la sección de reseñas: sin corte */
+}
+
+/* cuadrícula y partículas del navbar, solo en la parte baja (CSS puro, sin canvas) */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle, rgba(8, 250, 250, 0.6) 1.3px, transparent 2px), /* ← COLOR de las partículas (el del navbar) */
+    radial-gradient(circle, rgba(8, 250, 250, 0.35) 1px, transparent 1.6px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 150px 130px, 95px 115px, 72px 72px, 72px 72px;
+  background-position: 0 0, 45px 60px, 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 65%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 65%);
+  animation: twinkle 6s ease-in-out infinite; /* solo opacidad: barata para el navegador */
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.footer__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 10rem 1.25rem 1.75rem; /* ← el espacio de arriba es la zona del desvanecido */
+}
+
+/* ============ COLUMNAS ============ */
+.cols {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.brand__logo {
+  display: block;
+  height: 38px;
+  width: auto;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6)); /* igual que en el navbar */
+}
+
+.brand__text {
+  max-width: 34ch;
+  margin: 1.25rem 0;
+  line-height: 1.6;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.live__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+}
+
+.col__title {
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem; /* misma tipografía que los links del navbar */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.col ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* links con la misma línea animada del navbar */
+.col a,
+.bottom__top {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.col a::after,
+.bottom__top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.col a:hover,
+.col a:focus-visible,
+.bottom__top:hover,
+.bottom__top:focus-visible {
+  color: #ffffff;
+}
+
+.col a:hover::after,
+.col a:focus-visible::after,
+.bottom__top:hover::after,
+.bottom__top:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ============ BARRA INFERIOR ============ */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  /* keep clear of the floating WhatsApp button (~78px from the viewport edge + gap),
+     minus whatever side margin the centered content already has on wide screens */
+  padding-right: max(0px, 70px - max(0px, (100vw - var(--content-width)) / 2));
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.footer :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .footer__inner {
+    padding-top: 9rem;
+  }
+
+  .cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .col--brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .cols > .col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer::before {
+    animation: none;
+  }
+}

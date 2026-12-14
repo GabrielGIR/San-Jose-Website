@@ -1,0 +1,70 @@
+@let t = i18n.t().cases;
+<section id="casos" class="cases" aria-labelledby="cases-title">
+  <!-- decoration: current flow lines -->
+  <svg class="cases__flow" viewBox="0 0 1440 640" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="flow-stroke" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#288be7" stop-opacity="0" />
+        <stop offset="0.35" stop-color="#288be7" />
+        <stop class="stop-deep" offset="0.7" stop-color="#123180" />
+        <stop class="stop-deep" offset="1" stop-color="#123180" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <g stroke="url(#flow-stroke)" stroke-width="1.2">
+      @for (l of flowLines; track $index) {
+        <path [attr.d]="l.d" [attr.stroke-opacity]="l.opacity" />
+      }
+    </g>
+    <path class="cases__pulse" [attr.d]="flowLines[3].d" stroke="#5cb0ff" stroke-width="2.5"
+      stroke-linecap="round" pathLength="1" />
+    <path class="cases__pulse cases__pulse--late" [attr.d]="flowLines[7].d" stroke="#5cb0ff"
+      stroke-width="2" stroke-linecap="round" pathLength="1" />
+  </svg>
+
+  <div class="cases__inner">
+    <div class="cases__head">
+      <div>
+        <h2 id="cases-title" class="section-title cases__title" [class]="hlmH2" appReveal>
+          {{ t.title }} <span class="text-accent">{{ t.titleAccent }}</span>
+        </h2>
+        <p class="cases__intro" appReveal>{{ t.intro }}</p>
+      </div>
+
+      <ul class="stats" appReveal>
+        @for (s of t.stats; track $index) {
+          <li class="stat">
+            <span class="stat__value">{{ s.value }}</span>
+            <span class="stat__label">{{ s.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="cases__grid">
+      @for (c of cases(); track c.image; let i = $index) {
+        <article class="case" [class.case--featured]="i === 0" appReveal [style.--delay]="i * 60 + 'ms'">
+          <div class="case__img">
+            <img [src]="c.image" [alt]="c.alt" loading="lazy" />
+          </div>
+          <div class="case__body">
+            <span class="case__meta">{{ c.industry }} · {{ c.duration }}</span>
+            <h3 class="case__title">
+              <!-- the button's ::after stretches over the whole card, so the card is one click target -->
+              <button type="button" class="case__open" (click)="open(i)">{{ c.title }}</button>
+            </h3>
+            <p class="case__summary">{{ c.summary }}</p>
+            <span class="case__more" aria-hidden="true">
+              {{ t.open }}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-detail-dialog [detail]="detail()" (closed)="close()" />

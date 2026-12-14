@@ -1,0 +1,78 @@
+<div class="services-bg">
+  <!-- decoración: anillos (se ve la mitad, el centro queda sobre el borde) -->
+  @for (r of rings; track r.position) {
+    <svg
+      class="deco"
+      [class]="'deco--' + r.position"
+      viewBox="0 0 400 400"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="#288be7" stroke-width="1.5">
+        <circle cx="200" cy="200" r="196" stroke-opacity="0.12" />
+        <circle cx="200" cy="200" r="160" stroke-opacity="0.2" />
+        <circle cx="200" cy="200" r="124" stroke-opacity="0.3" />
+        <circle cx="200" cy="200" r="88" stroke-opacity="0.4" />
+        <circle cx="200" cy="200" r="52" stroke-opacity="0.55" />
+      </g>
+      <circle
+        class="ring-spin"
+        [class.ring-spin--rev]="r.reverse"
+        cx="200"
+        cy="200"
+        r="142"
+        stroke="#5cb0ff"
+        stroke-width="2"
+        stroke-dasharray="3 14"
+        stroke-linecap="round"
+      />
+      <circle
+        class="ring-spin"
+        [class.ring-spin--rev]="!r.reverse"
+        cx="200"
+        cy="200"
+        r="106"
+        stroke="#5cb0ff"
+        stroke-width="2.5"
+        stroke-dasharray="40 200"
+        stroke-linecap="round"
+      />
+      <circle cx="200" cy="200" r="8" fill="#288be7" />
+      <circle cx="200" cy="200" r="18" stroke="#288be7" stroke-opacity="0.35" />
+    </svg>
+  }
+
+  <section id="servicios" class="services" aria-labelledby="services-title">
+    <div class="services__head">
+      <h2 id="services-title" class="section-title services__title" [class]="hlmH2">
+        {{ t().title }}
+      </h2>
+    </div>
+
+    <div class="services__grid">
+      @for (s of services(); track s.image; let i = $index) {
+        <article class="svc">
+          <div class="svc__img">
+            <img [src]="s.image" [alt]="s.alt" loading="lazy" />
+          </div>
+          <div class="svc__body">
+            <h3 class="svc__title" [class]="hlmH3">
+              <!-- the button's ::after stretches over the whole card, so the card is one click target -->
+              <button type="button" class="svc__open" (click)="open(i)">{{ s.title }}</button>
+            </h3>
+            <p class="svc__p" [class]="hlmP">{{ s.text }}</p>
+            <span class="svc__more" aria-hidden="true">
+              {{ i18n.t().detail.open }}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</div>
+
+<app-detail-dialog [detail]="detail()" (closed)="close()" />

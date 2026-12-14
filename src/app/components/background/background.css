@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+.bg {
+  position: absolute; /* cámbialo a absolute si quieres que el efecto se vaya al hacer scroll */
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* se funde en blanco abajo para empalmar sin corte con la sección de servicios */
+  background: linear-gradient(180deg, var(--sj-hero-base) 70%, var(--sj-bg) 100%);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(59, 102, 158, 0.38), transparent 70%),
+    linear-gradient(
+      180deg,
+      rgba(41, 140, 232, 0.75) 0%,
+      rgba(18, 62, 103, 0.45) 22%,
+      rgba(27, 93, 155, 0.15) 42%,
+      transparent 60%
+    );
+  animation: breathe 10s ease-in-out infinite;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 45%);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky { animation: none; }
+}

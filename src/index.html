@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Servicios Industriales San José</title>
+  <meta name="description" content="Montajes eléctricos, diseño y armado de tableros, ingeniería aplicada, instrumentación y control, alquiler de vehículos y servicios generales para la industria minera.">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="san-jose.svg">
+  <script>
+    // tema guardado o, si no hay, el del sistema; se aplica antes de que cargue la app (sin destello)
+    try {
+      var t = localStorage.getItem('sj-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
